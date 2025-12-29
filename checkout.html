@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=SEU_CLIENT_ID&currency=USD"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>Checkout</h1></header>
+
+<div class="container">
+    <div id="paypal-button-container"></div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+paypal.Buttons({
+    createOrder: function() {
+        return fetch("http://localhost:3000/create-order", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ ebookId: id })
+        })
+        .then(res => res.json())
+        .then(data => data.orderID);
+    },
+    onApprove: function(data) {
+        window.location.href = "obrigado.html?order=" + data.orderID;
+    }
+}).render("#paypal-button-container");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "titulo": "Guia Completo de Programação",
+    "descricao": "Aprenda do zero ao avançado.",
+    "descricaoLonga": "Conteúdo completo...",
+    "preco": 9.9,
+    "capa": "/img/ebook1.jpg",
+    "arquivo": "https://drive.google.com/uc?export=download&id=ID_DO_ARQUIVO"
+  }
+] 
